@@ -19,7 +19,7 @@ _PROTECTED_FILES = {
     ),
     "pyproject.toml": "f64730d1e8083e294e21b12b2ed876cf32975dd2b5bbc62c5feb33fe3cb95e3d",
     "tests/architecture/test_m158_windows_invalid_control_token.py": (
-        "169edf5823e8a73ac01d790d99d203a0b24befa76a2a00b5bf8dbc0928c43e2a"
+        "c07e3d62ce8c5a0ed86a9ce17cc159791a379af4f9772a0064d8a1fb9528f6d4"
     ),
     "tests/integration/test_windows_cache_cleanup_invalid_control_token_probe.py": (
         "1ae6b76d1b9adcf31257e2c973f6141947f045dd325f44c6719956a0e604d60c"
@@ -27,7 +27,7 @@ _PROTECTED_FILES = {
     "uv.lock": "55e1a195ecb088547bfeecb5ee85f60f23af98a16859f2a5d7b08438991f2c18",
 }
 _PROTECTED_TREES = {
-    "examples": "4d354c586d9b918ab4a732b619b5037d0b769f7f74942f3abac99c6eaf7a7670",
+    "examples": "08ee8ab3b590ce8c17ca6a8808597f4c729134bafc1115d97267c07871bf9c21",
     "scripts": "7ef78a1d871ffd72e99cda411498345890605d0a9e68631d2e37038361a594fa",
     "src/ludoweave": "e6c951393b86b0673a25e0f6b1f4cf41224d3cb7807dd85c76aad482820cde36",
 }

@@ -19,7 +19,7 @@ _PROTECTED_FILES = {
     ),
     "pyproject.toml": "f64730d1e8083e294e21b12b2ed876cf32975dd2b5bbc62c5feb33fe3cb95e3d",
     "tests/architecture/test_m172_windows_descendant_non_exclusion.py": (
-        "490f4b8d82e1254ed8f65a87cbabe865af4d713e8857b5814a13d367f85740b0"
+        "e78b69775965033127325c7ff2fe007bdf6220637fd6fa5dd0d47d6579d3b9d4"
     ),
     "tests/fixtures/windows_descendant_file_holder_child.py": (
         "b0f2424104432eecac2cbfcb97ad61bf15f44c614367210733259d0179a6b091"
@@ -30,7 +30,7 @@ _PROTECTED_FILES = {
     "uv.lock": "55e1a195ecb088547bfeecb5ee85f60f23af98a16859f2a5d7b08438991f2c18",
 }
 _PROTECTED_TREES = {
-    "examples": "4d354c586d9b918ab4a732b619b5037d0b769f7f74942f3abac99c6eaf7a7670",
+    "examples": "08ee8ab3b590ce8c17ca6a8808597f4c729134bafc1115d97267c07871bf9c21",
     "scripts": "7ef78a1d871ffd72e99cda411498345890605d0a9e68631d2e37038361a594fa",
     "src/ludoweave": "e6c951393b86b0673a25e0f6b1f4cf41224d3cb7807dd85c76aad482820cde36",
 }

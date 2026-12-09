@@ -19,10 +19,10 @@ _PROTECTED_FILES = {
     ),
     "pyproject.toml": "f64730d1e8083e294e21b12b2ed876cf32975dd2b5bbc62c5feb33fe3cb95e3d",
     "tests/architecture/test_m165_windows_inherited_restore_failure.py": (
-        "0e1c11641e1a7ebe56e3c922f70f46bbd20858a2522b1400de7a071d2893a0ca"
+        "43d4ef939d938222add967f17e18f6e549e34fe6e1c3822acf045288c9e21cc4"
     ),
     "tests/architecture/test_m168_windows_concurrent_explicit_launch_failure.py": (
-        "5ef17032aa5162fb3499f84eb99c445c5fa2d95a8dde64859aaf98ebcea133aa"
+        "183c8af96f2b0a08c2f066a05643223d5e715c1fbedcabd116c3b7eaa3d59aa8"
     ),
     "tests/fixtures/windows_share_delete_inherited_blocker_child.py": (
         "2c695324c4f7fecbbe98b71a540a1b4000f0361e55ab6f469c52ccb8b4110a4c"
@@ -39,7 +39,7 @@ _PROTECTED_FILES = {
     "uv.lock": "55e1a195ecb088547bfeecb5ee85f60f23af98a16859f2a5d7b08438991f2c18",
 }
 _PROTECTED_TREES = {
-    "examples": "4d354c586d9b918ab4a732b619b5037d0b769f7f74942f3abac99c6eaf7a7670",
+    "examples": "08ee8ab3b590ce8c17ca6a8808597f4c729134bafc1115d97267c07871bf9c21",
     "scripts": "7ef78a1d871ffd72e99cda411498345890605d0a9e68631d2e37038361a594fa",
     "src/ludoweave": "e6c951393b86b0673a25e0f6b1f4cf41224d3cb7807dd85c76aad482820cde36",
 }

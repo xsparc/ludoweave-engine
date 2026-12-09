@@ -42,6 +42,14 @@ claims.
 
 ## Current boundary
 
+The autonomous portfolio development assignment selects F04: export a verified
+recorded tick as PNG with an explicit completion manifest. Keep the work in the
+example composition, reuse public capture and replay contracts, and cover real
+graphics plus failure paths. Tests, installed artifacts and documentation are in
+scope; no engine API, recording schema, dependency or additional CI job changes.
+Previous individually scoped assignments below are historical. No merge or
+release authority is granted.
+
 F03 is approved on 2026-10-10: headless replay comparison with complete
 independent verification, first observed input/transaction/checkpoint/state
 difference and bounded versioned JSON. Cover identical histories, unequal
