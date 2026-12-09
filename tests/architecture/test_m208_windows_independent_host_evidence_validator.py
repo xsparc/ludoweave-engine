@@ -16,7 +16,7 @@ _DECISION = _ROOT / "docs/security/windows-cache-cleanup-independent-host-eviden
 _RFC = _ROOT / "docs/rfcs/0191-adopt-windows-independent-host-evidence-validator.md"
 _PROTECTED_FILES = {
     ".github/workflows/ci.yml": (
-        "883674592dd8cfc7f2c292f379591f863c797fdb0cd65f2c0c83a47e232db686"
+        "265a169197035cbc6c6657241b231a212ddc269c3b6aab07c4edebc2e06c97ad"
     ),
     ".github/workflows/release.yml": (
         "c2eea00debc2cdd742ac34075f1223d33820bb103708ad986637b6f1eefb60a5"
@@ -29,7 +29,7 @@ _PROTECTED_FILES = {
     ),
     "pyproject.toml": "f64730d1e8083e294e21b12b2ed876cf32975dd2b5bbc62c5feb33fe3cb95e3d",
     "tests/architecture/test_m207_windows_independent_host_validation_contract.py": (
-        "fae0ff568459bfcde5627f9e161e3b396c77872667831d5339ad77cdd2a64f81"
+        "91e5f4d8e8852c218b505011b8a3e1ed99c0c4a6cbcd2fb4e45e15c021a90ca9"
     ),
     "tests/fixtures/windows_cleanup_cross_principal_evidence.json": (
         "b1e20ff9518c52dab5e8251597e5c8344bbca18f81b4ad008c4ac7f5b41cbc9b"
@@ -40,7 +40,7 @@ _PROTECTED_FILES = {
     "uv.lock": "55e1a195ecb088547bfeecb5ee85f60f23af98a16859f2a5d7b08438991f2c18",
 }
 _PROTECTED_TREES = {
-    "examples": "4d354c586d9b918ab4a732b619b5037d0b769f7f74942f3abac99c6eaf7a7670",
+    "examples": "08ee8ab3b590ce8c17ca6a8808597f4c729134bafc1115d97267c07871bf9c21",
     "scripts": "7ef78a1d871ffd72e99cda411498345890605d0a9e68631d2e37038361a594fa",
     "src/ludoweave": "e6c951393b86b0673a25e0f6b1f4cf41224d3cb7807dd85c76aad482820cde36",
 }

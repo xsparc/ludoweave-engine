@@ -1,7 +1,8 @@
 # LudoWeave roadmap board
 
-The [ten post-M244 feature proposals](FEATURE_PROPOSALS.md) are a draft discussion
-backlog, not assigned milestones. Implementation requires separate approval.
+The [ten post-M244 feature proposals](FEATURE_PROPOSALS.md) track F01/F03
+integration and the selected F04 frame-export draft. Other proposals remain
+unassigned and require selection before implementation.
 
 This repository-native board states outcomes and readiness; it is not a delivery-date
 promise. Accepted ADRs and milestone acceptance evidence override an older card. Public

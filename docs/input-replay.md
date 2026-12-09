@@ -1,5 +1,8 @@
 # Replay-owned input history
 
+To attach a verified tick to a bug report, use the optional
+[PNG frame exporter](replay-frame-export.md).
+
 `ludoweave.app.replay.InputReplay` is an experimental immutable artifact combining
 a replay-v1 timeline and the exact input snapshots consumed over its tick range.
 It needs no audio, graphics or external dependency.

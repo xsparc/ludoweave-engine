@@ -12,7 +12,7 @@ _DECISION = _ROOT / "docs/security/windows-cache-cleanup-retained-process-image-
 _RFC = _ROOT / "docs/rfcs/0197-probe-windows-retained-process-image-binding.md"
 _PROTECTED_FILES = {
     ".github/workflows/ci.yml": (
-        "883674592dd8cfc7f2c292f379591f863c797fdb0cd65f2c0c83a47e232db686"
+        "265a169197035cbc6c6657241b231a212ddc269c3b6aab07c4edebc2e06c97ad"
     ),
     ".github/workflows/release.yml": (
         "c2eea00debc2cdd742ac34075f1223d33820bb103708ad986637b6f1eefb60a5"
@@ -25,7 +25,7 @@ _PROTECTED_FILES = {
     ),
     "pyproject.toml": "f64730d1e8083e294e21b12b2ed876cf32975dd2b5bbc62c5feb33fe3cb95e3d",
     "tests/architecture/test_m213_windows_local_control_token_binding_probe.py": (
-        "f924412b310643833d4ccb5393001400739ad41c781ce1dbc0fdc5082a79731f"
+        "479e1f68238ade4a6f8b93906c05a9ba4b771decf9e490078b7ccac079340342"
     ),
     "tests/integration/test_windows_local_control_token_binding_probe.py": (
         "0f4c3e5d701b68b225adc9c6b9735efe4940c3d528caf05521c219128e1172ee"
@@ -33,7 +33,7 @@ _PROTECTED_FILES = {
     "uv.lock": "55e1a195ecb088547bfeecb5ee85f60f23af98a16859f2a5d7b08438991f2c18",
 }
 _PROTECTED_TREES = {
-    "examples": "4d354c586d9b918ab4a732b619b5037d0b769f7f74942f3abac99c6eaf7a7670",
+    "examples": "08ee8ab3b590ce8c17ca6a8808597f4c729134bafc1115d97267c07871bf9c21",
     "scripts": "7ef78a1d871ffd72e99cda411498345890605d0a9e68631d2e37038361a594fa",
     "src/ludoweave": "e6c951393b86b0673a25e0f6b1f4cf41224d3cb7807dd85c76aad482820cde36",
 }

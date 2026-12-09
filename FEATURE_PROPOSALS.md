@@ -1,6 +1,11 @@
 # Ten feature proposals after M244
 
-Status: **F01 and F03 integrated; other features remain proposals**.
+Status: **F01 and F03 integrated; F04 in development; others remain proposals**.
+
+The autonomous portfolio development mandate selects F04 for one focused draft
+PR. Its scope is the export example, regression and graphics tests, installed
+artifact verification, documentation and evidence. Other proposal IDs remain
+unassigned; this does not authorize merging or publishing a release.
 Requested 2026-09-30. Baseline: `510c5f31ed752edebd19ce31ef7da8bf0454e0cc`.
 The maintainer authorized this proposal and its draft PR, then approved F01
 and F03 individually. Approval of the proposal does not authorize all ten features.
