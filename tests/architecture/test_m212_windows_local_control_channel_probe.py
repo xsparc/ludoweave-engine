@@ -13,7 +13,7 @@ _DECISION = _ROOT / "docs/security/windows-cache-cleanup-local-control-channel-p
 _RFC = _ROOT / "docs/rfcs/0195-probe-windows-local-control-channel.md"
 _PROTECTED_FILES = {
     ".github/workflows/ci.yml": (
-        "883674592dd8cfc7f2c292f379591f863c797fdb0cd65f2c0c83a47e232db686"
+        "265a169197035cbc6c6657241b231a212ddc269c3b6aab07c4edebc2e06c97ad"
     ),
     ".github/workflows/release.yml": (
         "c2eea00debc2cdd742ac34075f1223d33820bb103708ad986637b6f1eefb60a5"
@@ -26,7 +26,7 @@ _PROTECTED_FILES = {
     ),
     "pyproject.toml": "f64730d1e8083e294e21b12b2ed876cf32975dd2b5bbc62c5feb33fe3cb95e3d",
     "tests/architecture/test_m211_windows_independent_host_process_containment_probe.py": (
-        "b0bd56cd50ea0c2184ef8af7b30ca7987c8e6d78222e627bf6fde9c1fbef1709"
+        "99276a0034377ba76241b45108328ba4bc1e91bf0e03e4d0da63072f57988f6a"
     ),
     "tests/fixtures/windows_independent_host_process_tree_participant.py": (
         "218330d71df63277b2c9ab8edcbfbdfa4745675ab0cb2a7d017fbd845d01774a"

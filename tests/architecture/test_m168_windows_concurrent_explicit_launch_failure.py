@@ -7,7 +7,7 @@ from pathlib import Path
 
 _ROOT = Path(__file__).parents[2]
 _PROTECTED_FILES = {
-    ".github/workflows/ci.yml": "883674592dd8cfc7f2c292f379591f863c797fdb0cd65f2c0c83a47e232db686",
+    ".github/workflows/ci.yml": "265a169197035cbc6c6657241b231a212ddc269c3b6aab07c4edebc2e06c97ad",
     ".github/workflows/release.yml": (
         "c2eea00debc2cdd742ac34075f1223d33820bb103708ad986637b6f1eefb60a5"
     ),
@@ -19,7 +19,7 @@ _PROTECTED_FILES = {
     ),
     "pyproject.toml": "f64730d1e8083e294e21b12b2ed876cf32975dd2b5bbc62c5feb33fe3cb95e3d",
     "tests/architecture/test_m167_windows_concurrent_explicit_inheritance.py": (
-        "5ba0cd62533d4fec77a0da5d4f3681d6977ccb2ec91b562888165bc97ddfdd8a"
+        "49221183b5df7968aa8de1108e6f05d514aad4252bf2da4469928bdf7fe319d9"
     ),
     "tests/fixtures/windows_share_delete_inherited_blocker_child.py": (
         "2c695324c4f7fecbbe98b71a540a1b4000f0361e55ab6f469c52ccb8b4110a4c"

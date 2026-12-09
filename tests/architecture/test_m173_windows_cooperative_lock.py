@@ -7,7 +7,7 @@ from pathlib import Path
 
 _ROOT = Path(__file__).parents[2]
 _PROTECTED_FILES = {
-    ".github/workflows/ci.yml": "883674592dd8cfc7f2c292f379591f863c797fdb0cd65f2c0c83a47e232db686",
+    ".github/workflows/ci.yml": "265a169197035cbc6c6657241b231a212ddc269c3b6aab07c4edebc2e06c97ad",
     ".github/workflows/release.yml": (
         "c2eea00debc2cdd742ac34075f1223d33820bb103708ad986637b6f1eefb60a5"
     ),
@@ -19,7 +19,7 @@ _PROTECTED_FILES = {
     ),
     "pyproject.toml": "f64730d1e8083e294e21b12b2ed876cf32975dd2b5bbc62c5feb33fe3cb95e3d",
     "tests/architecture/test_m172_windows_descendant_non_exclusion.py": (
-        "e78b69775965033127325c7ff2fe007bdf6220637fd6fa5dd0d47d6579d3b9d4"
+        "fc91ddc0101d162ae1a685c336c579b48f3f30d192b717665b71e547b9abc612"
     ),
     "tests/fixtures/windows_descendant_file_holder_child.py": (
         "b0f2424104432eecac2cbfcb97ad61bf15f44c614367210733259d0179a6b091"

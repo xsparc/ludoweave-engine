@@ -15,7 +15,7 @@ _DECISION = (
 _RFC = _ROOT / "docs/rfcs/0194-probe-windows-independent-host-process-containment.md"
 _PROTECTED_FILES = {
     ".github/workflows/ci.yml": (
-        "883674592dd8cfc7f2c292f379591f863c797fdb0cd65f2c0c83a47e232db686"
+        "265a169197035cbc6c6657241b231a212ddc269c3b6aab07c4edebc2e06c97ad"
     ),
     ".github/workflows/release.yml": (
         "c2eea00debc2cdd742ac34075f1223d33820bb103708ad986637b6f1eefb60a5"
@@ -28,7 +28,7 @@ _PROTECTED_FILES = {
     ),
     "pyproject.toml": "f64730d1e8083e294e21b12b2ed876cf32975dd2b5bbc62c5feb33fe3cb95e3d",
     "tests/architecture/test_m210_windows_independent_host_collection_plan_validator.py": (
-        "63147ddf09cd043a1b4131d9afcca431adcf6ea16721c4f585c1e7fb751dff54"
+        "27318c06beb2d792a5b5c7231c374d9fd9785e85ab0f35dd72118c2db5ade3fc"
     ),
     "tests/fixtures/windows_cleanup_independent_host_collection_plan.json": (
         "c9c8e2f082583d4458d6a7a0b56d34c5d373149d15e3e9ca9528a5bdc915e8c6"

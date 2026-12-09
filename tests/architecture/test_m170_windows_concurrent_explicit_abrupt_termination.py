@@ -7,7 +7,7 @@ from pathlib import Path
 
 _ROOT = Path(__file__).parents[2]
 _PROTECTED_FILES = {
-    ".github/workflows/ci.yml": "883674592dd8cfc7f2c292f379591f863c797fdb0cd65f2c0c83a47e232db686",
+    ".github/workflows/ci.yml": "265a169197035cbc6c6657241b231a212ddc269c3b6aab07c4edebc2e06c97ad",
     ".github/workflows/release.yml": (
         "c2eea00debc2cdd742ac34075f1223d33820bb103708ad986637b6f1eefb60a5"
     ),
@@ -25,13 +25,13 @@ _PROTECTED_FILES = {
     ),
     "pyproject.toml": "f64730d1e8083e294e21b12b2ed876cf32975dd2b5bbc62c5feb33fe3cb95e3d",
     "tests/architecture/test_m156_windows_abrupt_blocker_termination.py": (
-        "059c99c284b7e3d31654f34fdb01f2705bc6d3dfac669297454701b420b12bcd"
+        "9b25640348b71ca8882c71476a3b23f6f841bf414808c1e54d4b2476661e720a"
     ),
     "tests/architecture/test_m167_windows_concurrent_explicit_inheritance.py": (
-        "5ba0cd62533d4fec77a0da5d4f3681d6977ccb2ec91b562888165bc97ddfdd8a"
+        "49221183b5df7968aa8de1108e6f05d514aad4252bf2da4469928bdf7fe319d9"
     ),
     "tests/architecture/test_m169_windows_concurrent_explicit_restore_failure.py": (
-        "5ac07aeac386029aba2aa3ded9b9cc563c90a0465aab83fa491abfaf69d02dae"
+        "5e71da0e67c5770119ae2ca4f39132c5431cf161c0e89ac6524fb5f5b21da936"
     ),
     "tests/fixtures/windows_share_delete_inherited_blocker_child.py": (
         "2c695324c4f7fecbbe98b71a540a1b4000f0361e55ab6f469c52ccb8b4110a4c"

@@ -7,7 +7,7 @@ from pathlib import Path
 
 _ROOT = Path(__file__).parents[2]
 _PROTECTED_FILES = {
-    ".github/workflows/ci.yml": "883674592dd8cfc7f2c292f379591f863c797fdb0cd65f2c0c83a47e232db686",
+    ".github/workflows/ci.yml": "265a169197035cbc6c6657241b231a212ddc269c3b6aab07c4edebc2e06c97ad",
     ".github/workflows/release.yml": (
         "c2eea00debc2cdd742ac34075f1223d33820bb103708ad986637b6f1eefb60a5"
     ),
@@ -25,10 +25,10 @@ _PROTECTED_FILES = {
     ),
     "pyproject.toml": "f64730d1e8083e294e21b12b2ed876cf32975dd2b5bbc62c5feb33fe3cb95e3d",
     "tests/architecture/test_m186_windows_independent_hard_link_alias_mutator_aba_boundary.py": (
-        "ff183e3d793240096593956500feccea13aac0be6319b79e776d85e4fdbe0e59"
+        "6bc579b373113c775e4808604667aaef99825b8a379732ac96fc2e6b57533162"
     ),
     "tests/architecture/test_m187_windows_hard_link_alias_mutator_abrupt_loss_boundary.py": (
-        "575dbf352e8d07b628426c9c2f657c1bfca88a77a46ac4ed169c404e8b955d53"
+        "71ddd346abafe7d9b32a50ff2d8f29f060950832ad7e36dece016be79e496e0f"
     ),
     "tests/fixtures/windows_hard_link_alias_mutator_child.py": (
         "19688156f08643aa31a05f53a8a6fc31ff1b60ec1f311e5c557d9fcd87ad2b0a"

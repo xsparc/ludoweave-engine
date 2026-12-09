@@ -7,7 +7,7 @@ from pathlib import Path
 
 _ROOT = Path(__file__).parents[2]
 _PROTECTED = {
-    ".github/workflows/ci.yml": "883674592dd8cfc7f2c292f379591f863c797fdb0cd65f2c0c83a47e232db686",
+    ".github/workflows/ci.yml": "265a169197035cbc6c6657241b231a212ddc269c3b6aab07c4edebc2e06c97ad",
     ".github/workflows/release.yml": "c2eea00debc2cdd742ac34075f1223d33820bb103708ad986637b6f1eefb60a5",
     "pyproject.toml": "f64730d1e8083e294e21b12b2ed876cf32975dd2b5bbc62c5feb33fe3cb95e3d",
     "uv.lock": "55e1a195ecb088547bfeecb5ee85f60f23af98a16859f2a5d7b08438991f2c18",
@@ -17,7 +17,7 @@ _PROTECTED = {
     "scripts/smoke_release.py": "9f5a2c1d94255d24f6c5a63621c9bf2e08eea8b6117f0e691832322455f7c6be",
     "scripts/smoke_asset_cache_fingerprint_wheel.py": "afe0d9a3b55edf42ba4d187e5a59547f4767d26c2be587ad1d643a01ff0aa495",
     "docs/rfcs/0121-add-deterministic-cache-observation-fingerprint.md": "db537708a082e384ff8938b7e37382c79e37776c2dde5ed14f5bb6e201610689",
-    "tests/architecture/test_m138_cache_observation_fingerprint_boundary.py": "363ae63929de8677ce7ee3b566d8be532d370732a0196487d52d0a33cfb96db2",
+    "tests/architecture/test_m138_cache_observation_fingerprint_boundary.py": "5b083f223cf3f82fc5a9a3be23f0b8c3c6fdb778cfca570e8566f71060282d13",
 }
 
 

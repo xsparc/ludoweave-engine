@@ -12,7 +12,7 @@ _DECISION = (
 _RFC = _ROOT / "docs/rfcs/0192-adopt-windows-independent-host-collection-authority-policy.md"
 _PROTECTED_FILES = {
     ".github/workflows/ci.yml": (
-        "883674592dd8cfc7f2c292f379591f863c797fdb0cd65f2c0c83a47e232db686"
+        "265a169197035cbc6c6657241b231a212ddc269c3b6aab07c4edebc2e06c97ad"
     ),
     ".github/workflows/release.yml": (
         "c2eea00debc2cdd742ac34075f1223d33820bb103708ad986637b6f1eefb60a5"
@@ -25,7 +25,7 @@ _PROTECTED_FILES = {
     ),
     "pyproject.toml": "f64730d1e8083e294e21b12b2ed876cf32975dd2b5bbc62c5feb33fe3cb95e3d",
     "tests/architecture/test_m208_windows_independent_host_evidence_validator.py": (
-        "9332591e0204a62089e1b6f9b587309582f1e6d0914ef12e4a72983120bcc300"
+        "3dc7e7e13a129857da68a107dbd67bd64dac409df44ba0073de3147e390bd97b"
     ),
     "tests/fixtures/windows_cleanup_independent_host_evidence.json": (
         "ac326e940e5bc3250b44f5d26dbf1d7592b56edb53c563d374301c9bea3461f8"

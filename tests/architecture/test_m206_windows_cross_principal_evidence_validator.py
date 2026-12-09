@@ -17,7 +17,7 @@ _DECISION = _ROOT / "docs/security/windows-cache-cleanup-cross-principal-evidenc
 _RFC = _ROOT / "docs/rfcs/0189-adopt-windows-cross-principal-evidence-validator.md"
 _PROTECTED_FILES = {
     ".github/workflows/ci.yml": (
-        "883674592dd8cfc7f2c292f379591f863c797fdb0cd65f2c0c83a47e232db686"
+        "265a169197035cbc6c6657241b231a212ddc269c3b6aab07c4edebc2e06c97ad"
     ),
     ".github/workflows/release.yml": (
         "c2eea00debc2cdd742ac34075f1223d33820bb103708ad986637b6f1eefb60a5"
@@ -37,7 +37,7 @@ _PROTECTED_FILES = {
     ),
     "scripts/smoke_wheel.py": ("2727640d8696c9ff67c3f2a7a23af06b89a98d9edc40400696e4a9ed34ce464c"),
     "tests/architecture/test_m205_windows_cross_principal_validation_contract.py": (
-        "2ba4119ca4fc4369259888d2e573ddd2f5b3e8a59cab8fa9262bffbb51790360"
+        "64dd288951d67c36af8421aeff8ba7ecc0481585392d9d4293f883f9168d1fff"
     ),
     "uv.lock": "55e1a195ecb088547bfeecb5ee85f60f23af98a16859f2a5d7b08438991f2c18",
 }

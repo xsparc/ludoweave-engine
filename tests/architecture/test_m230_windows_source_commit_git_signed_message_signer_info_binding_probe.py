@@ -18,7 +18,7 @@ _DECISION = (
 _RFC = _ROOT / "docs/rfcs/0213-bind-git-signed-message-signer-info-for-source-commit-probe.md"
 _PROTECTED_FILES = {
     ".github/workflows/ci.yml": (
-        "883674592dd8cfc7f2c292f379591f863c797fdb0cd65f2c0c83a47e232db686"
+        "265a169197035cbc6c6657241b231a212ddc269c3b6aab07c4edebc2e06c97ad"
     ),
     ".github/workflows/release.yml": (
         "c2eea00debc2cdd742ac34075f1223d33820bb103708ad986637b6f1eefb60a5"
@@ -31,7 +31,7 @@ _PROTECTED_FILES = {
     ),
     "pyproject.toml": "f64730d1e8083e294e21b12b2ed876cf32975dd2b5bbc62c5feb33fe3cb95e3d",
     "tests/architecture/test_m229_windows_source_commit_git_countersigner_chain_binding_probe.py": (
-        "3fba6313643b8c5b60dcb83982551391bffd005f02bff7ff64a02728e819723d"
+        "60ecee0936ea2ede3054460c4b687066c874732a57affb5a4203982572d8dc4d"
     ),
     "tests/integration/test_windows_contained_source_access_source_commit_git_countersigner_chain_binding_probe.py": (
         "7210b56df929ecb56ea11e77a2590de94e385e0f5f91db0dc2bfddb141a2bca1"

@@ -2,6 +2,16 @@
 
 ## F04 local qualification
 
+Hosted run 48315675784 exposed a Linux environment failure in the existing real
+audio-provider construction test: PortAudio's PulseAudio backend could not
+connect to a server (4,793 other tests passed, 411 skipped). The existing Linux
+setup now starts a local PulseAudio server with a null sink; the audio test is
+retained and no runner/job is added. All 196 affected historical CI digest
+guards preserve their non-digest ASTs and assertions. After that environment-only
+repair, local architecture/audio checks passed 2,486 tests with one existing
+skip. The complete runtime suite result below precedes this CI setup change;
+hosted Linux qualification of the setup is pending.
+
 Windows CPython 3.12.13, locked dependencies: full suite **5,198 passed, 19
 skipped** in 291.24 seconds, including 16 new orchestration regressions and
 actual GPU frame export. The separate graphics suite passed all 11 tests.
