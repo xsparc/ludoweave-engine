@@ -19,7 +19,7 @@ _DECISION = _ROOT / "docs/security" / f"{_SLUG}.md"
 _RFC = _ROOT / "docs/rfcs/0217-bind-git-cms-signer-info-certificate-id-for-source-commit-probe.md"
 _PROTECTED_FILES = {
     ".github/workflows/ci.yml": (
-        "883674592dd8cfc7f2c292f379591f863c797fdb0cd65f2c0c83a47e232db686"
+        "265a169197035cbc6c6657241b231a212ddc269c3b6aab07c4edebc2e06c97ad"
     ),
     ".github/workflows/release.yml": (
         "c2eea00debc2cdd742ac34075f1223d33820bb103708ad986637b6f1eefb60a5"
@@ -32,7 +32,7 @@ _PROTECTED_FILES = {
     ),
     "pyproject.toml": "f64730d1e8083e294e21b12b2ed876cf32975dd2b5bbc62c5feb33fe3cb95e3d",
     "tests/architecture/test_m233_windows_source_commit_git_message_signer_certificate_id_binding_probe.py": (
-        "bbdb26992935c008d60f9e179c24a1ea0a71540011ab8793bad1c3d031985c4a"
+        "6494068a88d262ee7602afbe892d2677b44fe38be8064591159461cc7331eb8e"
     ),
     "tests/integration/test_windows_contained_source_access_source_commit_git_message_signer_certificate_id_binding_probe.py": (
         "9edf1dbd0a910d8b11b47d2ad718b623637d0e472d9c83bc9a069ab7afc6f843"

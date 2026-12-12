@@ -12,7 +12,7 @@ _DECISION = _ROOT / "docs/security/windows-cache-cleanup-retained-process-image-
 _RFC = _ROOT / "docs/rfcs/0197-probe-windows-retained-process-image-binding.md"
 _PROTECTED_FILES = {
     ".github/workflows/ci.yml": (
-        "883674592dd8cfc7f2c292f379591f863c797fdb0cd65f2c0c83a47e232db686"
+        "265a169197035cbc6c6657241b231a212ddc269c3b6aab07c4edebc2e06c97ad"
     ),
     ".github/workflows/release.yml": (
         "c2eea00debc2cdd742ac34075f1223d33820bb103708ad986637b6f1eefb60a5"
@@ -25,7 +25,7 @@ _PROTECTED_FILES = {
     ),
     "pyproject.toml": "f64730d1e8083e294e21b12b2ed876cf32975dd2b5bbc62c5feb33fe3cb95e3d",
     "tests/architecture/test_m213_windows_local_control_token_binding_probe.py": (
-        "f924412b310643833d4ccb5393001400739ad41c781ce1dbc0fdc5082a79731f"
+        "fd24237fa0b4fd5dc05ca8749149ef15e75a7ca6036b9ef7454f23eddd482141"
     ),
     "tests/integration/test_windows_local_control_token_binding_probe.py": (
         "0f4c3e5d701b68b225adc9c6b9735efe4940c3d528caf05521c219128e1172ee"

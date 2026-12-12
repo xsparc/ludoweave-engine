@@ -18,7 +18,7 @@ _DECISION = (
 _RFC = _ROOT / "docs/rfcs/0207-retain-git-executable-file-for-source-commit-probe.md"
 _PROTECTED_FILES = {
     ".github/workflows/ci.yml": (
-        "883674592dd8cfc7f2c292f379591f863c797fdb0cd65f2c0c83a47e232db686"
+        "265a169197035cbc6c6657241b231a212ddc269c3b6aab07c4edebc2e06c97ad"
     ),
     ".github/workflows/release.yml": (
         "c2eea00debc2cdd742ac34075f1223d33820bb103708ad986637b6f1eefb60a5"
@@ -31,7 +31,7 @@ _PROTECTED_FILES = {
     ),
     "pyproject.toml": "f64730d1e8083e294e21b12b2ed876cf32975dd2b5bbc62c5feb33fe3cb95e3d",
     "tests/architecture/test_m223_windows_source_commit_git_selection_binding_probe.py": (
-        "46252df75aec14bdf8beb7a28e37579c26ca4697f3412ab850a24e10fd8af052"
+        "954ad4c637d8136443ac200e74014f266db0316a0117b2a10c0a20a0d12de32d"
     ),
     "tests/integration/test_windows_contained_source_access_source_commit_git_selection_binding_probe.py": (
         "dc7825e95cf3260b117cef97298086807ecd22fd86839597ee34219f9932be7b"

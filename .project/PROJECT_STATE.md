@@ -17464,3 +17464,8 @@ international text shaping, 3D, and
 native acceleration remain unimplemented. RFC-0001 records that the improved
 M1/M3 workloads still miss their targets and defines the complete quantified
 admission gate before a native proposal may return.
+
+## GF-03 release inventory regression coverage
+
+The release handoff now exercises seven inventory changes before installation.
+No public API, archive format, dependency or publication behavior changes.

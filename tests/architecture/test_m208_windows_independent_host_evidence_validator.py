@@ -16,7 +16,7 @@ _DECISION = _ROOT / "docs/security/windows-cache-cleanup-independent-host-eviden
 _RFC = _ROOT / "docs/rfcs/0191-adopt-windows-independent-host-evidence-validator.md"
 _PROTECTED_FILES = {
     ".github/workflows/ci.yml": (
-        "883674592dd8cfc7f2c292f379591f863c797fdb0cd65f2c0c83a47e232db686"
+        "265a169197035cbc6c6657241b231a212ddc269c3b6aab07c4edebc2e06c97ad"
     ),
     ".github/workflows/release.yml": (
         "c2eea00debc2cdd742ac34075f1223d33820bb103708ad986637b6f1eefb60a5"
@@ -29,7 +29,7 @@ _PROTECTED_FILES = {
     ),
     "pyproject.toml": "f64730d1e8083e294e21b12b2ed876cf32975dd2b5bbc62c5feb33fe3cb95e3d",
     "tests/architecture/test_m207_windows_independent_host_validation_contract.py": (
-        "fae0ff568459bfcde5627f9e161e3b396c77872667831d5339ad77cdd2a64f81"
+        "2d31b5e9b2be15d292f23ebd9d4dc0cd019a1bf315fad73b6fb959d6323186d4"
     ),
     "tests/fixtures/windows_cleanup_cross_principal_evidence.json": (
         "b1e20ff9518c52dab5e8251597e5c8344bbca18f81b4ad008c4ac7f5b41cbc9b"
