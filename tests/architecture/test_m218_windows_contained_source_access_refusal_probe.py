@@ -13,7 +13,7 @@ _DECISION = _ROOT / "docs/security/windows-cache-cleanup-contained-source-access
 _RFC = _ROOT / "docs/rfcs/0201-probe-windows-contained-source-access-refusal.md"
 _PROTECTED_FILES = {
     ".github/workflows/ci.yml": (
-        "883674592dd8cfc7f2c292f379591f863c797fdb0cd65f2c0c83a47e232db686"
+        "265a169197035cbc6c6657241b231a212ddc269c3b6aab07c4edebc2e06c97ad"
     ),
     ".github/workflows/release.yml": (
         "c2eea00debc2cdd742ac34075f1223d33820bb103708ad986637b6f1eefb60a5"
@@ -26,7 +26,7 @@ _PROTECTED_FILES = {
     ),
     "pyproject.toml": "f64730d1e8083e294e21b12b2ed876cf32975dd2b5bbc62c5feb33fe3cb95e3d",
     "tests/architecture/test_m217_windows_remote_debug_exclusion_probe.py": (
-        "116681f2c63f8a146ed0356b377dd9fb1de732313370513fb51bc5ff314859dd"
+        "87f1ecb21b26f15c73a6b7143844669248ee0a5c6fba05fe228c6eb22ada8e2c"
     ),
     "tests/fixtures/windows_local_control_channel_participant.py": (
         "b3e33d4e70fef4fa3acc3fbb3e8526705c5625b7865344a2a63243415194f452"

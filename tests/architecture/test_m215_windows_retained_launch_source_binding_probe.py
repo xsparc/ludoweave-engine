@@ -12,7 +12,7 @@ _DECISION = _ROOT / "docs/security/windows-cache-cleanup-retained-launch-source-
 _RFC = _ROOT / "docs/rfcs/0198-probe-windows-retained-launch-source-binding.md"
 _PROTECTED_FILES = {
     ".github/workflows/ci.yml": (
-        "883674592dd8cfc7f2c292f379591f863c797fdb0cd65f2c0c83a47e232db686"
+        "265a169197035cbc6c6657241b231a212ddc269c3b6aab07c4edebc2e06c97ad"
     ),
     ".github/workflows/release.yml": (
         "c2eea00debc2cdd742ac34075f1223d33820bb103708ad986637b6f1eefb60a5"
@@ -25,7 +25,7 @@ _PROTECTED_FILES = {
     ),
     "pyproject.toml": "f64730d1e8083e294e21b12b2ed876cf32975dd2b5bbc62c5feb33fe3cb95e3d",
     "tests/architecture/test_m214_windows_retained_process_image_binding_probe.py": (
-        "b8426363a1f406ca9253c29e5d42554b95981c4422d12b2f4697be91a9120a4d"
+        "21e22e8378fa61f5aff458d4b928c09515529202e86af873d5397f78f5415049"
     ),
     "tests/fixtures/windows_local_control_channel_participant.py": (
         "b3e33d4e70fef4fa3acc3fbb3e8526705c5625b7865344a2a63243415194f452"

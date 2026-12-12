@@ -12864,3 +12864,10 @@ cross-version compatibility, authenticate receipt provenance, establish
 external consumer adoption, promote stability, certify a provider, authorize
 native acceleration, or create a tag, release, or package publication. PR #30
 has not yet been merged at this stage.
+
+## GF-03 verification scope
+
+`tests/unit/test_release_artifacts.py` runs the staging and smoke commands
+against synthetic distributions. See the pull request for observed runs and
+full installed-wheel rehearsal results. The negative cases require specific
+inventory failures before the fixture wheel could be installed.

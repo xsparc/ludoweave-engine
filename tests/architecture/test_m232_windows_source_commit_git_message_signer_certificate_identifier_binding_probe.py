@@ -21,7 +21,7 @@ _RFC = (
 )
 _PROTECTED_FILES = {
     ".github/workflows/ci.yml": (
-        "883674592dd8cfc7f2c292f379591f863c797fdb0cd65f2c0c83a47e232db686"
+        "265a169197035cbc6c6657241b231a212ddc269c3b6aab07c4edebc2e06c97ad"
     ),
     ".github/workflows/release.yml": (
         "c2eea00debc2cdd742ac34075f1223d33820bb103708ad986637b6f1eefb60a5"
@@ -34,7 +34,7 @@ _PROTECTED_FILES = {
     ),
     "pyproject.toml": "f64730d1e8083e294e21b12b2ed876cf32975dd2b5bbc62c5feb33fe3cb95e3d",
     "tests/architecture/test_m231_windows_source_commit_git_message_signer_certificate_binding_probe.py": (
-        "31d9d3e17074a67194173477368c4e6c684214b115accf7df8abeee0b5a4ec28"
+        "885bb641e789f1766dda61f9ac5c7e0229c2205e5d0fac87a5ab7e56aa7385a8"
     ),
     "tests/integration/test_windows_contained_source_access_source_commit_git_message_signer_certificate_binding_probe.py": (
         "7449e76fcfefdf755b8891d76d00bd111af110669a839ac95e4a6a25e3595820"
