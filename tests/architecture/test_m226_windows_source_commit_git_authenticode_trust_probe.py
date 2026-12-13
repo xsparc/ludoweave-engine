@@ -18,7 +18,7 @@ _DECISION = (
 _RFC = _ROOT / "docs/rfcs/0209-verify-git-authenticode-trust-for-source-commit-probe.md"
 _PROTECTED_FILES = {
     ".github/workflows/ci.yml": (
-        "883674592dd8cfc7f2c292f379591f863c797fdb0cd65f2c0c83a47e232db686"
+        "265a169197035cbc6c6657241b231a212ddc269c3b6aab07c4edebc2e06c97ad"
     ),
     ".github/workflows/release.yml": (
         "c2eea00debc2cdd742ac34075f1223d33820bb103708ad986637b6f1eefb60a5"
@@ -31,7 +31,7 @@ _PROTECTED_FILES = {
     ),
     "pyproject.toml": "f64730d1e8083e294e21b12b2ed876cf32975dd2b5bbc62c5feb33fe3cb95e3d",
     "tests/architecture/test_m225_windows_source_commit_git_child_image_binding_probe.py": (
-        "ab657cfd532ce8ed1a8d0553a0f40007d18625f7c67bb72e41f0255c6c15572c"
+        "1b5864489172d4cd85931fefb569e7d0c6de0f727eb7ec3c8e4f55e3713309aa"
     ),
     "tests/integration/test_windows_contained_source_access_source_commit_git_child_image_binding_probe.py": (
         "2a71dd1a486e2ed117b02b90544ce71d292345ffacb62c8131632a16d5666535"

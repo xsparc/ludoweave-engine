@@ -18,7 +18,7 @@ import pytest
 _ROOT = Path(__file__).parents[2]
 _SMOKE = _ROOT / "scripts" / "smoke_release.py"
 _STAGER = _ROOT / "scripts" / "release_artifacts.py"
-_CI_SHA256 = "883674592dd8cfc7f2c292f379591f863c797fdb0cd65f2c0c83a47e232db686"
+_CI_SHA256 = "265a169197035cbc6c6657241b231a212ddc269c3b6aab07c4edebc2e06c97ad"
 _RELEASE_SHA256 = "c2eea00debc2cdd742ac34075f1223d33820bb103708ad986637b6f1eefb60a5"
 _SMOKE_SHA256 = "9f5a2c1d94255d24f6c5a63621c9bf2e08eea8b6117f0e691832322455f7c6be"
 _STAGER_SHA256 = "d6533cb45eac8d87e0ea47a59c0e03271e3e89bc38eea5c6db690785cfa131ca"

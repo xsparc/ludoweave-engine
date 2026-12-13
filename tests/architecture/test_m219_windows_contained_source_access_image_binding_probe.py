@@ -14,7 +14,7 @@ _DECISION = (
 _RFC = _ROOT / "docs/rfcs/0202-probe-windows-contained-source-access-image-binding.md"
 _PROTECTED_FILES = {
     ".github/workflows/ci.yml": (
-        "883674592dd8cfc7f2c292f379591f863c797fdb0cd65f2c0c83a47e232db686"
+        "265a169197035cbc6c6657241b231a212ddc269c3b6aab07c4edebc2e06c97ad"
     ),
     ".github/workflows/release.yml": (
         "c2eea00debc2cdd742ac34075f1223d33820bb103708ad986637b6f1eefb60a5"
@@ -27,7 +27,7 @@ _PROTECTED_FILES = {
     ),
     "pyproject.toml": "f64730d1e8083e294e21b12b2ed876cf32975dd2b5bbc62c5feb33fe3cb95e3d",
     "tests/architecture/test_m218_windows_contained_source_access_refusal_probe.py": (
-        "4cdeb9c2774b344c7f83db5737101905593d134148208b4a4bbf4f724c7dadda"
+        "418ca295a0219d7f8d1d6e4986e690cba848f55857fccacf99f695bc39c07c68"
     ),
     "tests/fixtures/windows_contained_source_access_contender.py": (
         "76600561f6f3bf93dadf4b57175e78904c04d5d4815c92b409a84cb8e69192c0"

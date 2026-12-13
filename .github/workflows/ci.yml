@@ -61,7 +61,10 @@ jobs:
         if: steps.scope.outputs.substantive == 'true'
         run: |
           sudo apt-get update
-          sudo apt-get install --yes --no-install-recommends libvulkan1 mesa-vulkan-drivers libportaudio2
+          sudo apt-get install --yes --no-install-recommends libvulkan1 mesa-vulkan-drivers libportaudio2 pulseaudio
+          pulseaudio --start --exit-idle-time=-1
+          pactl load-module module-null-sink sink_name=ludoweave_ci
+          pactl set-default-sink ludoweave_ci
       - name: Verify lockfile
         run: uv lock --check
       - name: Install locked baseline and graphics environment

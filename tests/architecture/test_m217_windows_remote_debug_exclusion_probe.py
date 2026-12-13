@@ -15,7 +15,7 @@ _DECISION = (
 _RFC = _ROOT / "docs/rfcs/0200-probe-windows-retained-launch-source-remote-debug-exclusion.md"
 _PROTECTED_FILES = {
     ".github/workflows/ci.yml": (
-        "883674592dd8cfc7f2c292f379591f863c797fdb0cd65f2c0c83a47e232db686"
+        "265a169197035cbc6c6657241b231a212ddc269c3b6aab07c4edebc2e06c97ad"
     ),
     ".github/workflows/release.yml": (
         "c2eea00debc2cdd742ac34075f1223d33820bb103708ad986637b6f1eefb60a5"
@@ -28,7 +28,7 @@ _PROTECTED_FILES = {
     ),
     "pyproject.toml": "f64730d1e8083e294e21b12b2ed876cf32975dd2b5bbc62c5feb33fe3cb95e3d",
     "tests/architecture/test_m216_windows_retained_launch_source_access_refusal_probe.py": (
-        "4e82838bea0efb803a297f69651f882c4b0a03e4c5b0de4052d676e2a392e73e"
+        "c57f9f70c80e9e91d98a42fb6348101694e5044827245f4394c8aeacd98f5f76"
     ),
     "tests/fixtures/windows_local_control_channel_participant.py": (
         "b3e33d4e70fef4fa3acc3fbb3e8526705c5625b7865344a2a63243415194f452"

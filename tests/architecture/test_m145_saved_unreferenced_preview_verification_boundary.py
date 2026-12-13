@@ -7,7 +7,7 @@ from pathlib import Path
 
 _ROOT = Path(__file__).parents[2]
 _PROTECTED = {
-    ".github/workflows/ci.yml": "883674592dd8cfc7f2c292f379591f863c797fdb0cd65f2c0c83a47e232db686",
+    ".github/workflows/ci.yml": "265a169197035cbc6c6657241b231a212ddc269c3b6aab07c4edebc2e06c97ad",
     ".github/workflows/release.yml": "c2eea00debc2cdd742ac34075f1223d33820bb103708ad986637b6f1eefb60a5",
     "pyproject.toml": "f64730d1e8083e294e21b12b2ed876cf32975dd2b5bbc62c5feb33fe3cb95e3d",
     "uv.lock": "55e1a195ecb088547bfeecb5ee85f60f23af98a16859f2a5d7b08438991f2c18",
@@ -36,7 +36,7 @@ _PROTECTED = {
         "84bbf0039bd0c6edd50438e904a7406f6a6b54b0d8f8830bd2b1d5ddac9ee7d2"
     ),
     "tests/architecture/test_m144_offline_unreferenced_blob_preview_boundary.py": (
-        "2c02179c536ff220af424c74fc1213caf713f9025d3ec8091e16acbc0753e7b1"
+        "d2803829dc61ffb181f1250d29258d5331f189afca022e964109509afc9dd6c0"
     ),
 }
 
