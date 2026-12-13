@@ -6,6 +6,7 @@ import os
 import struct
 import zlib
 from collections.abc import Sequence
+from contextlib import suppress
 from hashlib import sha256
 from pathlib import Path
 
@@ -70,19 +71,26 @@ def _publish(output: Path, png: bytes, manifest: bytes) -> None:
     image = output / "frame.png"
     pending = output / "manifest.pending"
     committed = output / "manifest.json"
+    owned: list[Path] = []
     try:
         for path, data in ((image, png), (pending, manifest)):
             with path.open("xb") as stream:
+                owned.append(path)
                 stream.write(data)
                 stream.flush()
                 os.fsync(stream.fileno())
-        pending.rename(committed)
+        # Publish only if the marker does not already exist.
+        os.link(pending, committed)
     except BaseException:
-        # Only our fixed files in the newly created directory; never recursive.
-        for path in (image, pending):
-            path.unlink(missing_ok=True)
-        output.rmdir()
+        for path in owned:
+            with suppress(OSError):
+                path.unlink()
+        with suppress(OSError):
+            output.rmdir()
         raise
+    # The bundle is committed even if removing the temporary name fails.
+    with suppress(OSError):
+        pending.unlink()
 
 
 def main(argv: Sequence[str] | None = None) -> int:

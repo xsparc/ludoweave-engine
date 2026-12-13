@@ -31,7 +31,7 @@ _PROTECTED_FILES = {
     ),
     "pyproject.toml": "f64730d1e8083e294e21b12b2ed876cf32975dd2b5bbc62c5feb33fe3cb95e3d",
     "tests/architecture/test_m227_windows_source_commit_git_signer_certificate_binding_probe.py": (
-        "d7af7d7d65fcdaeda37ae8d3fc91c992474fe58522153f0a3bc9f7fb2d5696c0"
+        "0377eb9f2cc66b8ccffbaaabb360743ca89fadf707d39a09abe64a7c026d9057"
     ),
     "tests/integration/test_windows_contained_source_access_source_commit_git_signer_certificate_binding_probe.py": (
         "037bcc079c9aa6caf784d62fb194675166302f585d68d7f7c5a84ce48efa3770"
@@ -40,7 +40,7 @@ _PROTECTED_FILES = {
 }
 _PROTECTED_TREES = {
     "benchmarks": "d55f1c0d5da18cb4ed72bd94713525e5c76ee64738ff5110935ee389e6a4f771",
-    "examples": "08ee8ab3b590ce8c17ca6a8808597f4c729134bafc1115d97267c07871bf9c21",
+    "examples": "35ba82cfd0a335411f3860cfd714750b21848c3f8fff3a8194cfdc5507ed31db",
     "scripts": "7ef78a1d871ffd72e99cda411498345890605d0a9e68631d2e37038361a594fa",
     "src/ludoweave": "e6c951393b86b0673a25e0f6b1f4cf41224d3cb7807dd85c76aad482820cde36",
 }

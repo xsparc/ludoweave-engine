@@ -25,13 +25,13 @@ _PROTECTED_FILES = {
     ),
     "pyproject.toml": "f64730d1e8083e294e21b12b2ed876cf32975dd2b5bbc62c5feb33fe3cb95e3d",
     "tests/architecture/test_m156_windows_abrupt_blocker_termination.py": (
-        "9b25640348b71ca8882c71476a3b23f6f841bf414808c1e54d4b2476661e720a"
+        "9144c0a9751f31ae1aae65a40b122ea8372a77a197dae8225a62d17ede50a005"
     ),
     "tests/architecture/test_m167_windows_concurrent_explicit_inheritance.py": (
-        "49221183b5df7968aa8de1108e6f05d514aad4252bf2da4469928bdf7fe319d9"
+        "a48626a6ae9a7c795b6475a7916b541cce153914b959b8267f3fde7eb1174c70"
     ),
     "tests/architecture/test_m169_windows_concurrent_explicit_restore_failure.py": (
-        "5e71da0e67c5770119ae2ca4f39132c5431cf161c0e89ac6524fb5f5b21da936"
+        "39b4b39ae753db0f478bc847cd5a720c85e7dabb970ebdf87a4a579754570c65"
     ),
     "tests/fixtures/windows_share_delete_inherited_blocker_child.py": (
         "2c695324c4f7fecbbe98b71a540a1b4000f0361e55ab6f469c52ccb8b4110a4c"
@@ -51,7 +51,7 @@ _PROTECTED_FILES = {
     "uv.lock": "55e1a195ecb088547bfeecb5ee85f60f23af98a16859f2a5d7b08438991f2c18",
 }
 _PROTECTED_TREES = {
-    "examples": "08ee8ab3b590ce8c17ca6a8808597f4c729134bafc1115d97267c07871bf9c21",
+    "examples": "35ba82cfd0a335411f3860cfd714750b21848c3f8fff3a8194cfdc5507ed31db",
     "scripts": "7ef78a1d871ffd72e99cda411498345890605d0a9e68631d2e37038361a594fa",
     "src/ludoweave": "e6c951393b86b0673a25e0f6b1f4cf41224d3cb7807dd85c76aad482820cde36",
 }

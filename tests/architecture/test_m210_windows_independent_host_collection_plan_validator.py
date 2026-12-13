@@ -31,7 +31,7 @@ _PROTECTED_FILES = {
     ),
     "pyproject.toml": "f64730d1e8083e294e21b12b2ed876cf32975dd2b5bbc62c5feb33fe3cb95e3d",
     "tests/architecture/test_m209_windows_independent_host_collection_authority_policy.py": (
-        "f653e1f661de4b3f16999aa5044412d5ae885c5259145b15adda16efc362dee0"
+        "ff15c9bec8d16e355b714558c28b43269ea33d8efa4daee2b296134de171399e"
     ),
     "tests/fixtures/windows_cleanup_independent_host_evidence.json": (
         "ac326e940e5bc3250b44f5d26dbf1d7592b56edb53c563d374301c9bea3461f8"
@@ -42,7 +42,7 @@ _PROTECTED_FILES = {
     "uv.lock": "55e1a195ecb088547bfeecb5ee85f60f23af98a16859f2a5d7b08438991f2c18",
 }
 _PROTECTED_TREES = {
-    "examples": "08ee8ab3b590ce8c17ca6a8808597f4c729134bafc1115d97267c07871bf9c21",
+    "examples": "35ba82cfd0a335411f3860cfd714750b21848c3f8fff3a8194cfdc5507ed31db",
     "scripts": "7ef78a1d871ffd72e99cda411498345890605d0a9e68631d2e37038361a594fa",
     "src/ludoweave": "e6c951393b86b0673a25e0f6b1f4cf41224d3cb7807dd85c76aad482820cde36",
 }

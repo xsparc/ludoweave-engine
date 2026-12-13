@@ -54,3 +54,16 @@ dependencies or support promises.
 
 The [test evidence](https://github.com/xsparc/ludoweave-engine/blob/main/.project/TEST_EVIDENCE.md) records executed commands;
 historical records are scoped to their original commit and environment.
+
+## Release inventory regression matrix
+
+Run `uv run --frozen pytest -q tests/unit/test_release_artifacts.py` before
+changing staging or release smoke checks. GF-03 exercises real staging and
+smoke subprocesses. It covers extra and missing files, duplicate, unsafe and
+omitted checksum records, and changes with recomputed checksums but stale
+manifest entries. Rejection must occur before installation. The normal wheel
+rehearsal supplies the positive install case. These consistency checks do
+not authenticate a publisher who can replace the manifest and checksums.
+
+Linux CI starts an ephemeral null sink so the existing audio rehearsal can
+open a device on headless runners. Audible hardware output remains untested.

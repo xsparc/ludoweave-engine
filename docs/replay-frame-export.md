@@ -33,8 +33,11 @@ suite separately exercises actual wgpu capture and PNG decoding.
 Existing destinations, including empty directories and symlinks, are refused.
 Capture and encoding complete, and graphics resources close, before an exclusive
 directory creation reserves the destination. Each bounded file is flushed and
-synced; renaming the prepared manifest to `manifest.json` publishes the completion
-marker. Consumers must ignore directories without that marker and check image
+synced. An exclusive hard link publishes the prepared manifest as
+`manifest.json`. Use a filesystem with same-directory hard link support.
+A collision at either manifest name preserves the existing file. After a
+successful link, cleanup failure can leave a second name (`manifest.pending`)
+for the completed manifest. Consumers must ignore directories without that marker and check image
 hashes. Ordinary write failures remove only the newly created files and empty
 directory. Process termination can leave an incomplete directory for manual
 inspection; this is not a physical power-loss durability guarantee. Choose a

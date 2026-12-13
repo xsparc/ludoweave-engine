@@ -1,11 +1,14 @@
 """Release staging determinism, completeness, and tamper regressions."""
 
+import hashlib
 import json
 import subprocess
 import sys
 import zipfile
 from pathlib import Path
 from typing import cast
+
+import pytest
 
 _ROOT = Path(__file__).resolve().parents[2]
 _STAGE = _ROOT / "scripts" / "release_artifacts.py"
@@ -113,3 +116,52 @@ def test_release_smoke_rejects_tampered_staged_file_before_install(tmp_path: Pat
     )
     assert result.returncode == 1
     assert "release checksum mismatch for NOTICE" in result.stderr
+
+
+@pytest.mark.parametrize(
+    ("change", "diagnostic"),
+    [
+        ("extra", "does not cover the exact staged release"),
+        ("missing", "missing required notices or metadata"),
+        ("duplicate", "unsafe or duplicate name"),
+        ("traversal", "unsafe or duplicate name"),
+        ("missing_record", "does not cover the exact staged release"),
+        ("rehashed_notice", "manifest metadata mismatch for NOTICE"),
+        ("rehashed_extra", "manifest does not cover the exact staged artifacts"),
+    ],
+)
+def test_release_inventory_drift_fails_before_install(
+    tmp_path: Path, change: str, diagnostic: str
+) -> None:
+    release = tmp_path / "release"
+    _stage(_fake_dist(tmp_path), release)
+    sums = release / "SHA256SUMS"
+    lines = sums.read_text(encoding="ascii").splitlines()
+    if change == "extra":
+        (release / "unlisted.whl").write_bytes(b"extra")
+    elif change == "missing":
+        (release / "LICENSE").unlink()
+    elif change == "duplicate":
+        lines.append(lines[0])
+    elif change == "traversal":
+        lines.append("0" * 64 + "  ../outside")
+    elif change == "missing_record":
+        lines = [line for line in lines if not line.endswith("  NOTICE")]
+    else:
+        name = "NOTICE" if change == "rehashed_notice" else "extra.txt"
+        payload = b"changed after staging"
+        (release / name).write_bytes(payload)
+        lines = [line for line in lines if not line.endswith("  " + name)]
+        lines.append(hashlib.sha256(payload).hexdigest() + "  " + name)
+    sums.write_text("\n".join(lines) + "\n", encoding="ascii")
+    result = subprocess.run(
+        [sys.executable, str(_SMOKE), str(release)],
+        cwd=_ROOT,
+        check=False,
+        capture_output=True,
+        text=True,
+        timeout=30,
+    )
+    assert result.returncode == 1
+    assert diagnostic in result.stderr
+    assert not (tmp_path / "outside").exists()

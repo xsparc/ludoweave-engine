@@ -1,6 +1,7 @@
 """F04 exports actual selected world state without weakening replay verification."""
 
 import json
+import os
 from collections.abc import Callable, Sequence
 from dataclasses import replace
 from hashlib import sha256
@@ -220,3 +221,26 @@ def test_late_output_collision_is_preserved(
     with pytest.raises(FileExistsError):
         _main(module, [str(path), "--tick", "2", "--output", str(output)])
     assert device.closed and (output / "sentinel").read_text() == "keep"
+
+
+@pytest.mark.parametrize("collision", ["manifest.pending", "manifest.json"])
+def test_manifest_collision_preserves_foreign_file(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, collision: str
+) -> None:
+    path, output = tmp_path / "recording.json", tmp_path / "frame"
+    _record(path)
+    module, device = _module("export_replay_frame"), _CaptureDevice()
+    monkeypatch.setattr(module, "_device", lambda: device)
+    sync = os.fsync
+    foreign = output / collision
+
+    def inject(descriptor: int) -> None:
+        sync(descriptor)
+        if not foreign.exists():
+            foreign.write_bytes(b"keep")
+
+    monkeypatch.setattr(os, "fsync", inject)
+    with pytest.raises(FileExistsError):
+        _main(module, [str(path), "--tick", "2", "--output", str(output)])
+    assert device.closed and list(output.iterdir()) == [foreign]
+    assert foreign.read_bytes() == b"keep"
