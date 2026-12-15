@@ -244,3 +244,65 @@ def test_manifest_collision_preserves_foreign_file(
         _main(module, [str(path), "--tick", "2", "--output", str(output)])
     assert device.closed and list(output.iterdir()) == [foreign]
     assert foreign.read_bytes() == b"keep"
+
+
+@pytest.mark.parametrize("stage", ["manifest-sync", "publish", "pending-cleanup"])
+def test_export_commit_boundary_and_retry(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, stage: str
+) -> None:
+    path, output = tmp_path / "input.json", tmp_path / "frame"
+    artifact = _record(path)
+    original = path.read_bytes()
+    module = _module("export_replay_frame")
+    args = [str(path), "--tick", "2", "--output", str(output), "--width", "16", "--height", "8"]
+    pending = output / "manifest.pending"
+    committed = output / "manifest.json"
+    sync, unlink = os.fsync, Path.unlink
+    device = _CaptureDevice()
+    injected = False
+
+    def interrupt() -> None:
+        nonlocal injected
+        injected = True
+        assert device.closed
+        raise OSError("injected publication failure")
+
+    def fail_second_sync(descriptor: int) -> None:
+        if pending.exists():
+            interrupt()
+        sync(descriptor)
+
+    def fail_link(source: Path, destination: Path) -> None:
+        assert source == pending and destination == committed
+        interrupt()
+
+    def fail_cleanup(target: Path, missing_ok: bool = False) -> None:
+        if target == pending:
+            assert committed.is_file()
+            interrupt()
+        unlink(target, missing_ok=missing_ok)
+
+    with monkeypatch.context() as patch:
+        patch.setattr(module, "_device", lambda: device)
+        if stage == "pending-cleanup":
+            patch.setattr(Path, "unlink", fail_cleanup)
+            assert _main(module, args) == 0
+            assert pending.samefile(committed)
+        else:
+            if stage == "manifest-sync":
+                patch.setattr(os, "fsync", fail_second_sync)
+            else:
+                patch.setattr(os, "link", fail_link)
+            with pytest.raises(OSError, match="injected publication"):
+                _main(module, args)
+            assert not output.exists()
+    assert injected and device.closed and path.read_bytes() == original
+    if stage != "pending-cleanup":
+        retry = _CaptureDevice()
+        monkeypatch.setattr(module, "_device", lambda: retry)
+        assert _main(module, args) == 0
+        assert retry.closed
+    manifest = json.loads(committed.read_bytes())
+    assert manifest["state_hash"] == artifact.timeline.batches[1].post_hash
+    assert manifest["png_sha256"] == sha256((output / "frame.png").read_bytes()).hexdigest()
+    assert path.read_bytes() == original
