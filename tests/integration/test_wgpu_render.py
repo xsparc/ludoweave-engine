@@ -72,6 +72,64 @@ def _pixel(pixels: bytes, width: int, x: int, y: int) -> tuple[int, int, int, in
     return tuple(pixels[offset : offset + 4])  # type: ignore[return-value]
 
 
+def test_verified_replay_frame_export_uses_real_capture(tmp_path: Path) -> None:
+    from hashlib import sha256
+
+    from ludoweave.assets.pipeline import decode_png
+
+    root = Path(__file__).resolve().parents[2]
+    recording = tmp_path / "recording.json"
+    subprocess.run(
+        [
+            sys.executable,
+            str(root / "examples/input_replay.py"),
+            "record",
+            str(recording),
+            "--ticks",
+            "12",
+        ],
+        check=True,
+        capture_output=True,
+        timeout=60,
+    )
+    original = recording.read_bytes()
+    images: list[bytes] = []
+    for status in (False, True):
+        output = tmp_path / ("status" if status else "plain")
+        result = subprocess.run(
+            [
+                sys.executable,
+                str(root / "examples/export_replay_frame.py"),
+                str(recording),
+                "--tick",
+                "6",
+                "--output",
+                str(output),
+                "--width",
+                "480",
+                "--height",
+                "270",
+                *(["--status"] if status else []),
+            ],
+            check=True,
+            capture_output=True,
+            timeout=60,
+        )
+        manifest = json.loads(result.stdout)
+        assert manifest == json.loads((output / "manifest.json").read_bytes())
+        png = (output / "frame.png").read_bytes()
+        capture = decode_png(png)
+        assert (capture.width, capture.height) == (480, 270)
+        assert manifest["tick"] == 6 and manifest["status"] is status
+        assert manifest["recording_sha256"] == sha256(original).hexdigest()
+        assert manifest["png_sha256"] == sha256(png).hexdigest()
+        assert manifest["rgba8_sha256"] == sha256(capture.rgba8).hexdigest()
+        assert len(set(capture.rgba8)) > 4
+        images.append(capture.rgba8)
+    assert images[0] != images[1]
+    assert recording.read_bytes() == original
+
+
 def _camera(width: int, height: int) -> tuple[float, ...]:
     return Camera2D(
         viewport_width=float(width), viewport_height=float(height)

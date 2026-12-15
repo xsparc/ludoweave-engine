@@ -19,10 +19,10 @@ _PROTECTED_FILES = {
     ),
     "pyproject.toml": "f64730d1e8083e294e21b12b2ed876cf32975dd2b5bbc62c5feb33fe3cb95e3d",
     "tests/architecture/test_m186_windows_independent_hard_link_alias_mutator_aba_boundary.py": (
-        "4172b5e7b8897ffeeccfa990e92da8c13943dd1959c082b0eace8b71476030ae"
+        "904eb64eeb67f967be98f14e2443e499b7e4ed6cd2b50721ec8c76b210e20702"
     ),
     "tests/architecture/test_m188_windows_hard_link_alias_mutator_abrupt_loss_after_recreate_boundary.py": (
-        "ed7d079dfd1f15d1b27387b71d6f4c9bf1618e946c9b64072cfb97e7a4ac2ed2"
+        "228f599c5691492130a09595c63b78655844c68b2ada058c65eddbd116ade927"
     ),
     "tests/fixtures/windows_hard_link_alias_mutator_child.py": (
         "19688156f08643aa31a05f53a8a6fc31ff1b60ec1f311e5c557d9fcd87ad2b0a"
@@ -36,7 +36,7 @@ _PROTECTED_FILES = {
     "uv.lock": "55e1a195ecb088547bfeecb5ee85f60f23af98a16859f2a5d7b08438991f2c18",
 }
 _PROTECTED_TREES = {
-    "examples": "4d354c586d9b918ab4a732b619b5037d0b769f7f74942f3abac99c6eaf7a7670",
+    "examples": "35ba82cfd0a335411f3860cfd714750b21848c3f8fff3a8194cfdc5507ed31db",
     "scripts": "7ef78a1d871ffd72e99cda411498345890605d0a9e68631d2e37038361a594fa",
     "src/ludoweave": "e6c951393b86b0673a25e0f6b1f4cf41224d3cb7807dd85c76aad482820cde36",
 }

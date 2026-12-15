@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "baseline_commit": "0e5f378c825fa703b8d633e0dfed5ccf8f841d77",
+  "scanned_at": "2026-12-10",
+  "coverage": ["GitHub PR/issue/CI inventory", "roadmap and feature proposals", "replay composition", "public capture contract", "quality and packaging gates"],
+  "findings": [{
+    "finding": "Verified replay viewing and comparison exist, but a selected frame cannot be exported for an investigation.",
+    "source_event_date": "2026-10-11",
+    "citations": ["FEATURE_PROPOSALS.md#f04--tick-selected-frame-export", "examples/play_input_replay.py", "src/ludoweave/render/device.py", "docs/input-replay.md"],
+    "confidence": "high",
+    "relevance": "Makes an exact recorded state shareable as a real image with its provenance bindings.",
+    "direction_alignment": "Implements the existing F04 proposal using current replay and capture contracts.",
+    "opportunity_or_risk": "Incomplete verification, output overwrites or misleading cross-GPU determinism claims would compromise investigation evidence.",
+    "engineering_cost": "One example composition, bounded PNG encoding/publication, synthetic and real graphics regressions, installed artifact checks and documentation.",
+    "disposition": "implement",
+    "roadmap_delta": "Select F04 under the autonomous development mandate; retain remaining proposals as unassigned.",
+    "verification_needed": "Initial/intermediate/final boundaries, full late-corruption rejection, PNG decoding, actual GPU capture, no-status/status difference, lifecycle/failure cases and complete existing quality gates."
+  }],
+  "overall_recommendation": "Deliver verified tick-selected PNG export before adding another game subsystem.",
+  "evidence_gaps": ["No cross-GPU pixel identity, source authentication, hostile concurrent filesystem protection or physical power-loss guarantee."]
+}

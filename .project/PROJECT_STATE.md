@@ -1,5 +1,18 @@
 # Project State
 
+## F04 frame export locally qualified
+
+The current autonomous portfolio assignment selects F04 from the post-M244
+proposal list. Baseline `0e5f378c825fa703b8d633e0dfed5ccf8f841d77` is healthy,
+with F01/F03 integrated and no open feature draft to reconcile. Exporting a
+verified visual boundary makes investigations directly shareable; a new game
+subsystem or another file validator would not close this replay workflow gap.
+The example composes existing replay, presentation and offscreen capture; it
+does not change engine APIs or recording formats. Full local verification passed
+5,198 tests with 19 existing skips; strict checks/docs, actual GPU capture,
+reproducible distributions and installed examples passed. Draft publication and
+hosted qualification remain; observations are recorded in TEST_EVIDENCE.
+
 ## F03 integrated; documentation closeout (2026-10-11)
 
 PR #266 is squash-integrated at `4f7d98bc1f552c326649f37757fb954e9b543184`.

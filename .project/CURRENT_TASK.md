@@ -1,5 +1,13 @@
 # Current task
 
+## F04 frame export — portfolio development assignment
+
+Deliver one selected recorded boundary as real PNG output, with complete replay
+verification before graphics, a new bounded output directory and a manifest
+published last. Preserve world and input ownership, refuse overwrites, close
+resources on failure and exercise actual GPU capture. The draft remains subject
+to owner review; no merge, release or unrelated proposal implementation.
+
 ## F03 integration and approval-wording correction (2026-10-11)
 
 - PR #266 was squash-merged on 2026-10-10 at

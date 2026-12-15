@@ -1,5 +1,54 @@
 # Test Evidence
 
+## F04 local qualification
+
+Hosted run 48315675784 exposed a Linux environment failure in the existing real
+audio-provider construction test: PortAudio's PulseAudio backend could not
+connect to a server (4,793 other tests passed, 411 skipped). The existing Linux
+setup now starts a local PulseAudio server with a null sink; the audio test is
+retained and no runner/job is added. All 196 affected historical CI digest
+guards preserve their non-digest ASTs and assertions. After that environment-only
+repair, local architecture/audio checks passed 2,486 tests with one existing
+skip. The complete runtime suite result below precedes this CI setup change;
+hosted Linux qualification of the setup is pending.
+
+Windows CPython 3.12.13, locked dependencies: full suite **5,198 passed, 19
+skipped** in 291.24 seconds, including 16 new orchestration regressions and
+actual GPU frame export. The separate graphics suite passed all 11 tests.
+
+- `uv sync --frozen --all-groups --extra graphics --extra audio`, `uv lock --check`:
+  passed using a temporary project environment.
+- `ruff format --check .`, `ruff check .`, strict `pyright --pythonpath <environment-python>`:
+  passed; 682 files format-clean, zero type errors/warnings.
+- `pytest -q --basetemp=<new-directory>`: final full result above. Offline test
+  process used `GIT_CONFIG_COUNT=0`; inherited empty Git configuration values
+  were otherwise lost by Windows environment-mocking tests. No global/repository
+  Git configuration or credential setting was changed.
+- `mkdocs build --strict --site-dir <new-directory>`: passed (4.33 seconds).
+- Two `uv build --out-dir <new-directory>` runs and
+  `scripts/verify_distribution_reproducibility.py`: byte-identical wheel and sdist.
+- `scripts/smoke_wheel.py`, `scripts/smoke_scene_wheel.py`,
+  `scripts/smoke_audio_wheel.py`, `scripts/smoke_input_replay_wheel.py`: passed.
+- `scripts/release_artifacts.py` and `scripts/smoke_release.py`: local candidate
+  rehearsal passed; no release published.
+- Fresh wheel plus its graphics extra, copied examples outside the checkout,
+  isolated `python -I`: recorded 120 ticks and exported tick 60 with actual GPU
+  capture. PNG was visually inspected and manifest hashes verified by the
+  graphics regressions. No cross-GPU pixel identity claim.
+
+The first full run exposed 83 historical digest guards affected by adding the
+example and 17 inherited-Git-environment failures. All 83 guard updates change
+only SHA-256 literals; normalized non-digest ASTs remain identical and no
+assertion was removed. Corrected architecture/Git tests passed 2,531 cases with
+one existing skip, then the complete suite passed as recorded above. Earlier
+development fixtures also caught incorrect integer color channels and a corrupt
+fixture rejected at construction; both were corrected before qualification.
+
+OpenSteward direction and evidence review uses `.project/F04_DIRECTION.json`
+and these native architecture/quality gates. This repository has no standalone
+OpenSteward project registry; the installed plugin's own registry is not treated
+as certification of this repository. Hosted qualification remains pending.
+
 ## F03 documentation correction — local checks (2026-10-11)
 
 | Executed command | Exit / result |

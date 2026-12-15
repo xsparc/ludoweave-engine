@@ -1,5 +1,13 @@
 # Changelog
 
+## F04 tick-selected replay frame export
+
+- Export a fully verified recorded boundary as a PNG and a manifest binding
+  input bytes, world state, tick, dimensions and image hashes. Reuse offscreen
+  capture, with an explicit optional tick label and no changes to recording bytes.
+- Refuse existing destinations and close graphics before publishing the new
+  bounded bundle. Keep engine APIs, dependencies and hosted job count unchanged.
+
 ## F03 replay divergence report
 
 - Add headless comparison of fully verified Clockwork Arena recordings, with
