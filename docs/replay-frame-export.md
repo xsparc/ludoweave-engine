@@ -43,3 +43,13 @@ directory. Process termination can leave an incomplete directory for manual
 inspection; this is not a physical power-loss durability guarantee. Choose a
 stable, operator-controlled parent directory; hostile concurrent filesystem
 mutation is outside this example's contract. Replay bytes are never rewritten.
+
+## Recovering from publication failures
+
+Treat `manifest.json` as the commit marker. A failure syncing the pending
+manifest or publishing the link can leave no bundle at all. Retry only at
+a new or absent path. If removing `manifest.pending` fails after publication,
+the committed manifest remains valid. Check the PNG digest before using it.
+The integration suite injects failures on both sides of this boundary and
+checks the recorded tick and image digest after recovery. It does not
+simulate a filesystem power loss.
