@@ -13,6 +13,7 @@ from typing import cast
 import pytest
 
 from ludoweave.app.replay import InputReplay
+from ludoweave.assets import AssetError
 from ludoweave.assets.pipeline import decode_png
 from ludoweave.render import (
     CaptureImage,
@@ -306,3 +307,72 @@ def test_export_commit_boundary_and_retry(
     assert manifest["state_hash"] == artifact.timeline.batches[1].post_hash
     assert manifest["png_sha256"] == sha256((output / "frame.png").read_bytes()).hexdigest()
     assert path.read_bytes() == original
+
+
+@pytest.mark.parametrize("width,height", [(1, 5), (3, 1), (65, 7), (2048, 2)])
+def test_capture_rows_and_alpha_survive_publication(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, width: int, height: int
+) -> None:
+    # Distinct rows and channels reveal flips, padding and alpha conversion.
+    pixels = bytes(
+        channel
+        for y in range(height)
+        for x in range(width)
+        for channel in (x % 256, y, (x + y * 17) % 256, (0, 127, 255)[(x + y) % 3])
+    )
+
+    class PatternDevice(_CaptureDevice):
+        def capture_surface(self, handle: SurfaceHandle) -> CaptureImage:
+            return CaptureImage(self.width, self.height, pixels)
+
+    module, device = _module("export_replay_frame"), PatternDevice()
+    monkeypatch.setattr(module, "_device", lambda: device)
+    path, output = tmp_path / "recording.json", tmp_path / "frame"
+    _record(path)
+    assert (
+        _main(
+            module,
+            [
+                str(path),
+                "--tick",
+                "1",
+                "--output",
+                str(output),
+                "--width",
+                str(width),
+                "--height",
+                str(height),
+            ],
+        )
+        == 0
+    )
+    png = (output / "frame.png").read_bytes()
+    decoded = decode_png(png)
+    assert (decoded.width, decoded.height, decoded.rgba8) == (width, height, pixels)
+    manifest = json.loads((output / "manifest.json").read_bytes())
+    assert manifest["rgba8_sha256"] == sha256(pixels).hexdigest()
+    assert manifest["png_sha256"] == sha256(png).hexdigest()
+    damaged = bytearray(png)
+    damaged[damaged.index(b"IDAT") + 4] ^= 1
+    with pytest.raises(AssetError):
+        decode_png(bytes(damaged))
+    assert device.closed
+
+
+def test_transposed_capture_is_never_published(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    class TransposedDevice(_CaptureDevice):
+        def capture_surface(self, handle: SurfaceHandle) -> CaptureImage:
+            return CaptureImage(self.height, self.width, bytes(self.width * self.height * 4))
+
+    module, device = _module("export_replay_frame"), TransposedDevice()
+    monkeypatch.setattr(module, "_device", lambda: device)
+    path, output = tmp_path / "recording.json", tmp_path / "frame"
+    _record(path)
+    with pytest.raises(RuntimeError, match="capture dimensions"):
+        _main(
+            module,
+            [str(path), "--tick", "1", "--output", str(output), "--width", "3", "--height", "2"],
+        )
+    assert device.closed and not output.exists()
