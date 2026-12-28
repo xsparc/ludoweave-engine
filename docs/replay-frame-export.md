@@ -53,3 +53,12 @@ the committed manifest remains valid. Check the PNG digest before using it.
 The integration suite injects failures on both sides of this boundary and
 checks the recorded tick and image digest after recovery. It does not
 simulate a filesystem power loss.
+
+## Checking recovered pixels
+
+Decode the image as tightly packed RGBA8. Compare the dimensions with the
+requested surface and hash the decoded rows in order, including RGB bytes
+under transparent pixels. This digest is independent of PNG compression.
+The export tests use asymmetric synthetic patterns at widths 1, 3, 65 and
+2048 to expose row padding, flips and channel conversion. They also reject
+damaged image data and a capture with transposed dimensions before use.
