@@ -62,3 +62,14 @@ under transparent pixels. This digest is independent of PNG compression.
 The export tests use asymmetric synthetic patterns at widths 1, 3, 65 and
 2048 to expose row padding, flips and channel conversion. They also reject
 damaged image data and a capture with transposed dimensions before use.
+
+## Offline bundle recheck
+
+Run `python tools/verify_replay_frame.py recording.json --tick 2 --width 16 --height 8 --verify-bundle frame`
+with the original dimensions and status option. This replays the recording
+and reconstructs the selected state without opening a graphics device.
+The committed manifest must match the canonical frame metadata, PNG digest
+and decoded pixel digest. A pending marker alone is insufficient. Input
+files stay unchanged. Use a trusted stable directory and regular files.
+This detects mix-ups and damage. A party able to replace both image and
+manifest can invent pixels. Visual correctness still requires rendering.
