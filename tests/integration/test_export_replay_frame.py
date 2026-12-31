@@ -28,8 +28,8 @@ from ludoweave.world import ReplayDivergenceError
 _ROOT = Path(__file__).resolve().parents[2]
 
 
-def _module(name: str) -> ModuleType:
-    spec = spec_from_file_location(name, _ROOT / "examples" / f"{name}.py")
+def _module(name: str, folder: str = "examples") -> ModuleType:
+    spec = spec_from_file_location(name, _ROOT / folder / f"{name}.py")
     assert spec is not None and spec.loader is not None
     module = module_from_spec(spec)
     spec.loader.exec_module(module)
@@ -376,3 +376,39 @@ def test_transposed_capture_is_never_published(
             [str(path), "--tick", "1", "--output", str(output), "--width", "3", "--height", "2"],
         )
     assert device.closed and not output.exists()
+
+
+def test_recheck_published_frame_without_renderer(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    path, output = tmp_path / "recording.json", tmp_path / "frame"
+    _record(path)
+    module = _module("export_replay_frame")
+    monkeypatch.setattr(module, "_device", _CaptureDevice)
+    args = [str(path), "--tick", "2", "--width", "16", "--height", "8"]
+    assert _main(module, [*args, "--output", str(output)]) == 0
+    module = _module("verify_replay_frame", "tools")
+    verify = [*args, "--verify-bundle", str(output)]
+    marker = output / "manifest.json"
+    image = output / "frame.png"
+    original = marker.read_bytes()
+    assert _main(module, verify) == 0
+    for extra in [["--status"], ["--tick", "3"], ["--width", "8"]]:
+        with pytest.raises(SystemExit):
+            _main(module, verify + extra)
+    assert marker.read_bytes() == original
+    marker.rename(output / "manifest.pending")
+    with pytest.raises(FileNotFoundError):
+        _main(module, verify)
+    for altered in [original + b" ", b"x" * 4097]:
+        marker.write_bytes(altered)
+        with pytest.raises(SystemExit):
+            _main(module, verify)
+        assert marker.read_bytes() == altered
+    marker.write_bytes(original)
+    png = image.read_bytes()
+    image.write_bytes(png[:-1])
+    with pytest.raises(AssetError):
+        _main(module, verify)
+    image.write_bytes(png)
+    assert _main(module, verify) == 0
